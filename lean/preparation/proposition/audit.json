@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "第零坐标与其他每个坐标使用同一分布。任何有限符号配置的圆柱事件均有正概率，样本空间包含两种符号。",
+      "clause": "fair-sign-law",
+      "conclusion": "同一概率空间容纳所有前缀，故样本路径上的收敛事件可以在这个联合分布下取概率。",
+      "definitions": "两个 Dirac 测度的支撑分别是布尔值真和假，各乘以二分之一。布尔坐标经后续的符号映射成为正一或负一。",
+      "dependencies": "固定 Mathlib 的 infinitePi 以全体分量皆为概率测度决定分支，并用有限投影的乘积测度确定圆柱分布。",
+      "hypotheses": "两原子各有二分之一的质量，总质量为一，满足 infinitePi 的概率测度条件。无限乘积空间固定后涵盖所有次数。",
+      "nonvacuity": "单坐标总质量一确保无限乘积选中概率测度分支。整个序列空间的总质量也是一，因此几乎处处成立具有实际约束。",
+      "quantifiers": "对所有自然数坐标使用同一边缘测度。任意有限坐标集合上同时指定符号的概率为各坐标概率之积，这给出所需的联合独立性。",
+      "scope_and_credit": "Erdős 第五节第二项的正负一读法由编号索引明确化。通常的二进数码读法在原段落中另有歧义，审核覆盖索引采用的公平符号模型。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "范围包含 k 等于零和 k 等于 n。n 等于零时有一个非零常数项，所有 n 的最高次项系数均非零。",
+      "clause": "polynomial-prefix",
+      "conclusion": "所得多项式恰为从常数项至第 n 次项的随机幂级数截断，中英文给出的和式与这一截断相同。",
+      "definitions": "Finset.range 取 n 加一以前的自然数。其中的 monomial k c 在实系数多项式里给出系数为 c 的第 k 次单项式。",
+      "dependencies": "固定 Mathlib 的 Finset.range、Polynomial.monomial 与有限和给出端点范围和逐项计算。固定上游 littlewoodPolynomial 使用相同的求和指标和符号。",
+      "hypotheses": "布尔真对应实数正一，布尔假对应实数负一。各次多项式的构造在同一公平乘积测度上共享所有重叠坐标。",
+      "nonvacuity": "最高项系数为正一或负一，因而每个样本上的多项式恰为 n 次且非零。计根时不会遇到恒零多项式。",
+      "quantifiers": "每条样本路径固定一个从自然数到布尔值的函数。对每个自然数次数 n 及零至 n 的每个 k 使用该函数的第 k 项。",
+      "scope_and_credit": "Erdős 在印本第 252 页将计数定义为同一幂级数的部分和。固定声明也使用这一耦合。逐次另采样会改变几乎必然事件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "实数零点集合包括正一、负一和闭单位区间外满足根条件的位置。常数项是非零符号，所以零这个位置从不成为根。",
+      "clause": "distinct-real-roots",
+      "conclusion": "Lean 中这一自然数经实数嵌入进入比值，正是两种语言中定义的全实轴互异根数。",
+      "definitions": "实系数多项式的 rootSet ℝ 给出实零点集合，Set.ncard 求该有限集合的自然数基数。相同位置的零点只出现一次。",
+      "dependencies": "Do、Nguyen 与 Vu 的事实 1.7 和定理 1.8 将实重根概率控制在可求和量内。第一 Borel–Cantelli 引理使有无计重的两种计数几乎必然最终相等。",
+      "hypotheses": "首项系数非零，保证多项式非零且零点集合有限。根可以出现在任何实数位置，根计数容许有限次数存在重根。",
+      "nonvacuity": "零次样本根集为空，但任何一次样本恰有一个实根。一般次数的集合大小受次数约束，Set.ncard 的无限集约定从未进入计数。",
+      "quantifiers": "对每一条符号路径及每个次数，在实数域上取所有零点组成集合，计数涵盖每个实数位置。",
+      "scope_and_credit": "原文只说实根的数目。对本公平符号模型，上述最终相等给出两种计数约定下极限的等价。Snyder 与四月工作稿已明确使用互异根。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 等于零或一时 Real.log 的值为零，Lean 的全定义除法给出零值。任何有限前段的取值均对 atTop 无影响。",
+      "clause": "logarithmic-normalization",
+      "conclusion": "整个定义好的 Lean 序列与手稿规定的商在 n 大于等于二处逐项相等，因此它们具有完全相同的尾部极限。",
+      "definitions": "把自然数根数与次数各自嵌入实数。分母为 Real.log 对次数实数值所取的自然对数，商在实数域计算。",
+      "dependencies": "Mathlib 的 Real.log、实数强制转换、除法和自然数 atTop 给出该约定，极限对最终相等的函数保持不变。",
+      "hypotheses": "双语题面从 n 大于等于二考虑归一化。在此范围分母严格为正，实数除法与普通分析中的商一致。",
+      "nonvacuity": "所有从二开始的自然数次数形成无界尾部，每项分母严格为正且有限。atTop 对该尾部表达真实的渐近约束。",
+      "quantifiers": "极限用自然数次数的 atTop。对任意起点可取更大的次数，最终条件只取决于某个足够大的次数及其后所有项。",
+      "scope_and_credit": "原式 V.2.1 把二除以圆周率的因子放在分母并以一为目标。移出该非零常数得到本站使用的归一化和极限值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "内层依次考察所有足够大的次数，故沿无穷子列得到不同极限已能在该路径否定收敛。闭单位区间两端仍计入该区间。",
+      "clause": "almost-sure-limit",
+      "conclusion": "目标本身是所问命题的肯定式。证明目标给出肯定答复，证明其否定给出否定答复。有正概率违反所述极限即足以否定外层 ae。",
+      "definitions": "外层 Filter.Eventually 使用 MeasureTheory.ae signs。内层 Filter.Tendsto 从自然数 atTop 到实数中二除以圆周率的邻域滤子。",
+      "dependencies": "Snyder 的末定理否定同一口径的 Claim。两种布尔公平测度在两个原子上相同，乘积测度随之相同。固定上游声明可经此测度等式对应冻结目标。",
+      "hypotheses": "全实轴根数逐项由有限符号前缀决定，所以可测。收敛事件可用可数正有理误差和自然数阈值表达，故概率一与 ae 的表述一致。",
+      "nonvacuity": "乘积概率为一，单条路径一般没有正概率。四月工作稿证明以正概率下极限至多为一除以圆周率，此值严格低于目标常数。",
+      "quantifiers": "外层 ae 量化固定联合分布下的几乎每条完整路径。内层对每个正误差要求存在阈值，阈值可随路径和误差变化，其后所有自然数次数都须满足误差界。",
+      "scope_and_credit": "否证完整回答 V.2.1 的真假问题。Erdős 与 Offord 的依概率结论和 Do 的区间强律仅覆盖各自范围。更精确的下极限见 Sneiderman 与 Lin、An 的书面成果。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "48483bd713d17d016cfc13a6650090b09edb581d4dfed453452adb9a9b6b1914",
+  "repository": "lean4human/L4H-20261214-014344-ABF4-AlmostSureRealRootLimitForRandomLittlewoodPolynomials",
+  "reviewer_operation": "site-review-mFiwlzQnyF00db81JHD0n7mbm8_yAPkuXB0eks-jdsE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1961 年原文第五节第 2 项在式 (V.2.1) 前明确写出正负一与同一幂级数的部分和，并称该式为尚开放的猜想。段内又用二进展开，通常的零一数码与正负一措辞之间有歧义。Erdős Problems 第 521 题明确采用公平正负一读法。从勒贝格均匀变量取二进数码时，每个指定前缀的区间长度恰等于对应公平乘积质量，经二倍数码减一给出同一符号模型，二进有理数歧义只占零测度。冻结稿完整保留该读法的全实轴、统一前缀与几乎必然极限。原公式分母的常数换到右端等价。实重根事件可求和，使两种计数约定在几乎必然极限上等价。肯定和否定都能直接回答 (V.2.1)，无须从证明正文另找所问数值。相邻 (V.2.2) 与后来的精确上下极限追问各有不同的目标。",
+  "source_digest": "b34ce43c605f40f9fc38af51b704a970f76b127815111401a6aa12976e62c43c",
+  "target_id": "proposition"
+}
