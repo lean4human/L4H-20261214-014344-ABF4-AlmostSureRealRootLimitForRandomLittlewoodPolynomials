@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "9e932daf8cb69535dafae3ac0885353654ce3e4bb2739411b7547fb95095d26b",
-      "source": {
-        "revision": "264baae7ad6149ce931d7ed3e747f0a803f39df9",
-        "path": "README.md",
-        "sha256": "b34ce43c605f40f9fc38af51b704a970f76b127815111401a6aa12976e62c43c",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Some unsolved problems (1961), Section V, item 2, equation (V.2.1), printed p. 252",
-        "prior_credit": "Erdős and Offord obtained the asymptotic in probability. Yen Q. Do proved the closed-unit-interval strong law. The April 2026 working note credited to ChatGPT 5.5 Pro and guided, edited and posted by Vjekoslav Kovač gives the negative answer for symmetric signs. Colin Snyder of Star Fleet Math supplied an independent Lean refutation. Rob Sneiderman, and Vincent Lin with XianJun An, give stronger lower-limit results in separate notes."
-      },
       "reading": {
         "en": {
           "statement": "For each degree $n$, form the polynomial $f_n(x)=\\sum_{k=0}^{n}\\varepsilon_k x^k$ from the first $n+1$ signs of a single infinite sequence. Let $R_n$ count its distinct real roots on the whole real line. Does the following limit hold almost surely?\n\n$$\\lim_{n\\to\\infty}\\frac{R_n}{\\log n}=\\frac{2}{\\pi}.$$",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 521 题：随机利特尔伍德多项式实根数的几乎必然极限",
           "value": "刻画同一符号序列产生的嵌套随机多项式在全实轴上的互异实根数是否服从强律。共同的抽样序列使这个问题具有确定的概率含义。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "前缀包含零次项和第 n 次项。多项式恒非零，根集有限。归一化实际使用从二开始的相同尾部。闭单位区间两端都计入全实轴。",
+        "correspondence": {
+          "conclusion": "对乘积测度几乎每条路径，根数除以次数的自然对数在次数趋向无穷时趋于二除以圆周率。",
+          "correspondence": "把 (V.2.1) 分母内的常因子移到极限右端得到冻结式。全实轴计根与同一序列耦合在两个题面和 Lean 中一致。",
+          "definitions": "一条布尔序列编码一条符号路径，每个次数取下标零至该次数的系数。实根集合的基数计算全实轴互异实零点。",
+          "hypotheses": "每个坐标为公平正负一，所有坐标共同独立。整个序列一次采样，每个次数复用重叠前缀。",
+          "reviewer": "site-review-mFiwlzQnyF00db81JHD0n7mbm8_yAPkuXB0eks-jdsE",
+          "scope": "审核的是 (V.2.1) 的对称符号真假命题。相邻的 (V.2.2) 问单位圆内根数。零一数码读法、其他系数分布及上下极限的精确值各有独立范围。",
+          "source_statement": "Paul Erdős《Some unsolved problems》1961 年印本第 252 页，第五节第 2 项式 (V.2.1)。采用 Erdős Problems 第 521 题明定的公平正负一读法。"
+        },
+        "dependencies": "目标只导入 Mathlib。乘积、实根集合、基数、自然对数和滤子各自对应题面定义。外部 Lean 定理给出否证方向，接到本站时需等同两个公平布尔测度。",
+        "domains": "样本路径在自然数到布尔的函数空间，次数取自然数，系数和自变量取实数，根集合取整个实轴，归一化结果为实数。",
+        "evidence": {
+          "audit_sha256": "a62b974d1364c56410f624c02668f79f8d301626d61405c523cac991d1436e6f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "48483bd713d17d016cfc13a6650090b09edb581d4dfed453452adb9a9b6b1914"
+        },
+        "nonvacuity": "公平边缘测度总质量为一，乘积也是概率测度。同一序列上的极限事件可测。正概率失败能否定概率一的主张。",
+        "preparer": "site-publication-264baae7ad6149ce931d7ed3e747f0a803f39df9",
+        "reviewer": "site-review-mFiwlzQnyF00db81JHD0n7mbm8_yAPkuXB0eks-jdsE",
+        "source_sha256": "b34ce43c605f40f9fc38af51b704a970f76b127815111401a6aa12976e62c43c",
+        "target_digest": "9e932daf8cb69535dafae3ac0885353654ce3e4bb2739411b7547fb95095d26b"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some unsolved problems (1961), Section V, item 2, equation (V.2.1), printed p. 252",
+        "path": "README.md",
+        "prior_credit": "Erdős and Offord obtained the asymptotic in probability. Yen Q. Do proved the closed-unit-interval strong law. The April 2026 working note credited to ChatGPT 5.5 Pro and guided, edited and posted by Vjekoslav Kovač gives the negative answer for symmetric signs. Colin Snyder of Star Fleet Math supplied an independent Lean refutation. Rob Sneiderman, and Vincent Lin with XianJun An, give stronger lower-limit results in separate notes.",
+        "revision": "264baae7ad6149ce931d7ed3e747f0a803f39df9",
+        "sha256": "b34ce43c605f40f9fc38af51b704a970f76b127815111401a6aa12976e62c43c"
+      },
+      "state": "ready",
+      "target_digest": "9e932daf8cb69535dafae3ac0885353654ce3e4bb2739411b7547fb95095d26b"
     }
   }
 }
